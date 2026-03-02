@@ -1,4 +1,11 @@
-# CommonLibSSE Plugin Template
+# Styyx Hit Effect
+
+# Description:
+
+This mod adds a hit blur effect to every hit the player makes or takes
+requires the hiteffect.esl to be loaded since that's where it gets the effect from
+
+# Build:
 
 This is a basic plugin template using CommonLibSSE.
 
@@ -8,8 +15,8 @@ This is a basic plugin template using CommonLibSSE.
 
 ## Getting Started
 ```bat
-git clone --recurse-submodules https://github.com/libxse/commonlibsse-template
-cd commonlibsse-template
+git clone --recurse-submodules https://github.com/Styyx1/hit-effect
+cd hit-effect
 ```
 
 ### Build
