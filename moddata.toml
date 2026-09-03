@@ -1,0 +1,18 @@
+name = "styyx-hit-effect"
+description = "adds a blur effect on hitting something"
+modversion = "1.2.0"
+
+[configs]
+use-fui = true
+commonlib_toml = true
+[structure]
+files = [
+
+"src/menu/menu-defines.h",
+"src/menu/menu-defines.cpp",
+"src/menu/fuimenu.h",
+"src/menu/fuimenu.cpp",
+"src/menu/sksemenu.h",
+"src/menu/sksemenu.cpp"
+
+]

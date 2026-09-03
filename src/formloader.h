@@ -6,9 +6,9 @@
 #include "mod-data.h"
 #include "config.h"
 
-namespace hiteffects
+namespace SHE
 {
-    struct FormLoader
+    struct FORMS
     {
         static inline RE::TESImageSpaceModifier* blur_effect;
         static inline RE::BGSKeyword* warhammer_keyword;
@@ -17,7 +17,7 @@ namespace hiteffects
         {
             const auto dh = RE::TESDataHandler::GetSingleton();
             blur_effect = dh->LookupForm<RE::TESImageSpaceModifier>(BLUR_FORM_ID, ESP_NAME);
-            if (Config::Settings::print_debug.GetValue())
+            if (CONF::print_debug.GetValue())
             {
                 REX::INFO("Tried to load form. It is: {}", blur_effect ? std::to_string(blur_effect->GetLocalFormID()) : "not loaded");
             }

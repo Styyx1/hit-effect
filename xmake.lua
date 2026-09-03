@@ -1,27 +1,32 @@
 -- include subprojects
-includes("lib/commonlibsse")
-includes("extern/styyx-utils")
+includes("lib/commonlibsse", "extern/styyx-utils")
+
+local MOD_NAME = "styyx-hit-effect"
+local MOD_VERSION = "1.2.0"
+local MOD_DESC = "adds a blur effect on hitting something"
 
 -- set project constants
-set_project("styyx-hit-effect")
-set_version("1.0.0")
+set_project(MOD_NAME)
+set_version(MOD_VERSION)
 set_license("GPL-3.0")
 set_languages("c++23")
 set_warnings("allextra")
+
+set_config("use-fui", true)
+set_config("commonlib_toml", true)
+
 
 -- add common rules
 add_rules("mode.debug", "mode.releasedbg")
 add_rules("plugin.vsxmake.autoupdate")
 
-set_config("commonlib_toml", true)
-
 -- define targets
-target("styyx-hit-effect")
+target(MOD_NAME)
     add_deps("styyx-util")
     add_rules("commonlibsse.plugin", {
-        name = "styyx-hit-effect",
+        name = MOD_NAME,
         author = "styyx",
-        description = "adds a blur effect on hitting something"
+        description = MOD_DESC
     })
 
     -- add src files

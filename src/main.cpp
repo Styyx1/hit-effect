@@ -1,32 +1,35 @@
+#include "SKSE/API.h"
 #include "config.h"
 #include "formloader.h"
 #include "hiteffect.h"
-#include "ingame-menu.h"
-#include "SKSE/API.h"
+#include "menu/fuimenu.h"
+#include "menu/sksemenu.h"
 
 void SKSEListener(SKSE::MessagingInterface::Message* a_msg)
 {
-	switch (a_msg->type)
-	{
-	case SKSE::MessagingInterface::kDataLoaded:
-		hiteffects::FormLoader::LoadForm();
-		Hooks::HitListener::GetSingleton()->RegisterForHit();
-		break;
-	default:
-		break;
-	}
+    switch (a_msg->type)
+    {
+        case SKSE::MessagingInterface::kDataLoaded:
+            SHE::FORMS::LoadForm();
+            SHE::RegisterEvent();
+            SHE::SKSEMENU::RegisterHitEffects();
+			SHE::FMENU::RegisterFMenu();
+            break;
+        default:
+            break;
+    }
 }
 
 SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* a_skse)
 {
-	SKSE::Init(a_skse);
+    SKSE::Init(a_skse);
 
-	Config::Settings::UpdateConfig();
-	Menu::RegisterSKSEMenu();
-	if (!SKSE::GetMessagingInterface()->RegisterListener(SKSEListener))
-	{
-		return false;
-	}
+    SHE::CONF::UpdateConfig();
 
-	return true;
+    if (!SKSE::GetMessagingInterface()->RegisterListener(SKSEListener))
+    {
+        return false;
+    }
+
+    return true;
 }
